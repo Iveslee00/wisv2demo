@@ -56,7 +56,7 @@ export default function ProductCarousel() {
     window.addEventListener("mouseup", onUp);
   };
 
-  const ArrowBtn = ({ dir, disabled }: { dir: 1 | -1; disabled: boolean }) => (
+  const renderArrow = ({ dir, disabled }: { dir: 1 | -1; disabled: boolean }) => (
     <button
       onClick={() => scroll(dir)}
       disabled={disabled}
@@ -88,8 +88,8 @@ export default function ProductCarousel() {
           </h2>
         </div>
         <div className="hidden md:flex items-center gap-2">
-          <ArrowBtn dir={-1} disabled={!canPrev} />
-          <ArrowBtn dir={1}  disabled={!canNext} />
+          {renderArrow({dir:-1, disabled:!canPrev})}
+          {renderArrow({dir:1, disabled:!canNext})}
         </div>
       </div>
 
